@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Biblioteca Virtual</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <h1>📚 Biblioteca Virtual</h1>
+
+  <div class="filtros">
+    <div>
+      <label for="genero">Filtrar por gênero:</label>
+      <select id="genero">
+        <option value="todos">Todos</option>
+        <option value="Fantasia">Fantasia</option>
+        <option value="Romance">Romance</option>
+        <option value="Ficção">Ficção</option>
+        <option value="Terror">Terror</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="classificacao">Classificação etária:</label>
+      <select id="classificacao">
+        <option value="todas">Todas</option>
+        <option value="Livre">Livre</option>
+        <option value="+12">+12</option>
+        <option value="+16">+16</option>
+        <option value="+18">+18</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="livros" id="listaLivros"></div>
+
+  <script>
+    const livros = [
+      { titulo: "O Senhor dos Anéis", autor: "J.R.R. Tolkien", genero: "Fantasia", classificacao: "Livre" },
+      { titulo: "Orgulho e Preconceito", autor: "Jane Austen", genero: "Romance", classificacao: "Livre" },
+      { titulo: "Duna", autor: "Frank Herbert", genero: "Ficção", classificacao: "+12" },
+      { titulo: "It - A Coisa", autor: "Stephen King", genero: "Terror", classificacao: "+16" },
+      { titulo: "Jogos Vorazes", autor: "Suzanne Collins", genero: "Ficção", classificacao: "+12" },
+      { titulo: "Cinquenta Tons de Cinza", autor: "E. L. James", genero: "Romance", classificacao: "+18" }
+    ];
+
+    const listaLivros = document.getElementById("listaLivros");
+    const generoFiltro = document.getElementById("genero");
+    const classificacaoFiltro = document.getElementById("classificacao");
+
+    function mostrarLivros() {
+      listaLivros.innerHTML = "";
+      const generoSelecionado = generoFiltro.value;
+      const classificacaoSelecionada = classificacaoFiltro.value;
+
+      const filtrados = livros.filter(livro => {
+        const generoOk = generoSelecionado === "todos" || livro.genero === generoSelecionado;
+        const classificacaoOk = classificacaoSelecionada === "todas" || livro.classificacao === classificacaoSelecionada;
+        return generoOk && classificacaoOk;
+      });
+
+      filtrados.forEach(livro => {
+        const div = document.createElement("div");
+        div.classList.add("livro");
+        div.innerHTML = `
+          <div class="titulo">${livro.titulo}</div>
+          <div class="autor">por ${livro.autor}</div>
+          <div class="detalhes">Gênero: ${livro.genero}</div>
+          <div class="detalhes">Classificação: ${livro.classificacao}</div>
+        `;
+        listaLivros.appendChild(div);
+      });
+    }
+
+    generoFiltro.addEventListener("change", mostrarLivros);
+    classificacaoFiltro.addEventListener("change", mostrarLivros);
+
+    // Mostrar livros ao carregar
+    mostrarLivros();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f4f9;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #4a148c;
+    }
+    .filtros {
+      margin: 20px 0;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+    select {
+      padding: 5px;
+      font-size: 14px;
+    }
+    .livros {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .livro {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .livro:hover {
+      transform: scale(1.03);
+    }
+    .titulo {
+      font-weight: bold;
+      color: #4a148c;
+      margin-bottom: 5px;
+    }
+    .autor {
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+    .detalhes {
+      font-size: 14px;
+    }
